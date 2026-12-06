@@ -51,6 +51,7 @@ Rules:
 - Every body text pair must pass WCAG AA (4.5:1). Large text and UI parts 3:1.
 - **Meaning colors are for text.** `--danger`, `--ok` and `--warn` pass AA (4.5:1 or better) on white, paper, lilac-wash and their own `-soft` surface. Don't put them on lilac, lilac-soft, mint or tangerine (`--danger` and `--warn` fall just under 4.5:1 on lilac-soft). Errors and warnings never use tangerine.
 - **Marker colors are never text.** `--sun`, `--rose`, `--stone` and `--stone-soft` fill a `.status-dot`, a `.seg-bar` segment or a `.sticker`, always inside an ink outline and always next to a word. A status marker may also use mint (approved, done), blue (in discussion) and lilac (replaced).
+- **A text link is about to act.** In a tool (`.compact`), the ink underline of a link in text and of `.link` turns tangerine on hover. That is the only other place tangerine appears.
 - **A count or a selection is not an action.** `.badge` is ink, and a selected row is lilac-soft with an ink edge. Neither uses tangerine.
 - Never communicate with color alone. A human gate is marked by the `✓ Human gate` label (`.gate-tag`), not only by its dark fill.
 
