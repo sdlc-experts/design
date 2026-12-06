@@ -23,6 +23,12 @@
 .demo-band{border:var(--line);border-radius:var(--radius-card);overflow:hidden}
 .demo-band .block{padding:48px 0}
 .stack{display:flex;flex-direction:column;gap:56px}
+.demo-compact{font-size:16px;line-height:1.5}
+.demo-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;max-width:640px}
+.demo-sheet{max-width:440px;height:360px;border:var(--line);border-radius:var(--radius-card);overflow:hidden}
+.demo-popover{max-width:260px}
+.demo-toast{max-width:400px}
+.demo-skel{display:flex;flex-direction:column;gap:8px;max-width:320px}
 </style>
 </head>
 <body>
@@ -34,6 +40,7 @@
       <a class="nav-link" href="#colors">Colors</a>
       <a class="nav-link" href="#type">Type</a>
       <a class="nav-link" href="#components">Components</a>
+      <a class="nav-link" href="#apps">Apps</a>
       <a class="btn btn-cta" href="https://github.com/sdlc-experts/design">Repo</a>
     </nav>
   </div>
@@ -42,7 +49,7 @@
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
-    <p class="kicker">Design system · v1</p>
+    <p class="kicker">Design system · v1.1</p>
     <h1>One look for every SDLC Experts site.</h1>
     <p class="lead">Every page below is drawn only from <code>v1/tokens.css</code> and <code>v1/components.css</code>. Change a token there and every site, and this page, changes with it. Rules: <a href="https://github.com/sdlc-experts/design/blob/main/plugin/skills/sdlc-design/DESIGN.md">DESIGN.md</a>.</p>
   </div>
@@ -64,6 +71,19 @@
       <div class="swatch"><div class="chip" style="background:var(--ink-soft)"></div><div class="meta"><code>--ink-soft</code><span class="job">Body text on ink</span></div></div>
       <div class="swatch"><div class="chip" style="background:var(--ink-dim)"></div><div class="meta"><code>--ink-dim</code><span class="job">Secondary text on ink</span></div></div>
       <div class="swatch"><div class="chip" style="background:var(--ink-line)"></div><div class="meta"><code>--ink-line</code><span class="job">Dividers on ink</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--danger)"></div><div class="meta"><code>--danger</code><span class="job">Error text and icons</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ok)"></div><div class="meta"><code>--ok</code><span class="job">Success text, "pass"</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--warn)"></div><div class="meta"><code>--warn</code><span class="job">Warning text</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--danger-soft)"></div><div class="meta"><code>--danger-soft</code><span class="job">Error surface</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ok-soft)"></div><div class="meta"><code>--ok-soft</code><span class="job">Success surface</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--sun)"></div><div class="meta"><code>--sun</code><span class="job">Marker: waiting, proposed</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rose)"></div><div class="meta"><code>--rose</code><span class="job">Marker: stopped, offline</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--stone)"></div><div class="meta"><code>--stone</code><span class="job">Marker: closed, inactive</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--stone-soft)"></div><div class="meta"><code>--stone-soft</code><span class="job">Marker: unknown</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--paper-deep)"></div><div class="meta"><code>--paper-deep</code><span class="job">Inset areas, placeholders</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--lilac-wash)"></div><div class="meta"><code>--lilac-wash</code><span class="job">Hover on rows</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--hairline)"></div><div class="meta"><code>--hairline</code><span class="job">Dividers inside a card</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--scrim)"></div><div class="meta"><code>--scrim</code><span class="job">Backdrop behind a dialog</span></div></div>
     </div>
   </div>
 </section>
@@ -132,6 +152,125 @@
 
     <div><span class="label">.faq</span>
       <div class="faq narrow" style="margin-top:14px"><h3>Do we need a new tracker?</h3><p>No. It connects to the tools you already use.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apps">
+  <div class="wrap stack demo-compact compact">
+    <div class="head"><h2>Tools and apps</h2><p class="intro">Put <code>class="compact"</code> on <code>&lt;body&gt;</code>: 16px text, smaller headings, 44px buttons. Everything below is shown compact.</p></div>
+
+    <div><span class="label">compact h1 · h2 · h3 · h4</span>
+      <div class="type-sample" style="margin-top:14px"><h1>Repositories</h1><h2>Select a decision to read it</h2><h3>Can’t reach the local API.</h3><h4>Best-practice checks</h4></div>
+    </div>
+
+    <div><span class="label">.btn-cta · .btn-light · .btn-ghost · :disabled · .btn-ai · .btn-ai.busy · .link</span>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-cta" type="button">Open pull request</button>
+        <button class="btn btn-light" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg> Filters <span class="badge">2</span></button>
+        <button class="btn btn-ghost" type="button">Close</button>
+        <button class="btn btn-light" type="button" disabled>Next page</button>
+        <button class="btn btn-ai" type="button">Analyze decision</button>
+        <button class="btn btn-ai busy" type="button"><span class="spinner"></span> Analyzing…</button>
+        <button class="link" type="button">Clear all</button>
+      </div>
+      <div class="row" style="margin-top:14px;font-size:18px"><span class="label">.btn-sm outside compact</span><a class="btn btn-sm btn-light" href="#apps">Small</a><a class="btn btn-light" href="#apps">Default</a></div>
+    </div>
+
+    <div><span class="label">.sticker + .status-dot · .sticker.sun · .gate-tag · .badge · .chip · .kbd</span>
+      <div class="row" style="margin-top:14px">
+        <span class="sticker"><span class="status-dot mint"></span>Local API</span>
+        <span class="sticker"><span class="status-dot rose"></span>API offline</span>
+        <span class="sticker sun">Brief conflict</span>
+        <span class="gate-tag">✓ Human gate</span>
+        <span class="badge">3</span>
+        <button class="chip" type="button">Status: Decided <span class="x" aria-hidden="true">×</span><span class="sr-only">Remove</span></button>
+        <span class="small"><span class="kbd">/</span> to search · <span class="kbd">Esc</span> close</span>
+      </div>
+    </div>
+
+    <div><span class="label">.status-dot .mint · .sun · .blue · .lilac · .rose · .stone · (none) — always with a word · .seg-bar</span>
+      <div class="row" style="margin-top:14px;gap:8px 24px">
+        <span><span class="status-dot mint"></span> Decided</span><span><span class="status-dot sun"></span> Proposed</span><span><span class="status-dot blue"></span> Open</span><span><span class="status-dot lilac"></span> Superseded</span><span><span class="status-dot rose"></span> Withdrawn</span><span><span class="status-dot stone"></span> Closed</span><span><span class="status-dot"></span> Unknown</span>
+      </div>
+      <div class="seg-bar narrow" role="img" aria-label="4 Decided, 2 Proposed, 1 Open, 1 Closed" style="margin-top:14px"><span style="flex-grow:4;--dot:var(--mint)"></span><span style="flex-grow:2;--dot:var(--sun)"></span><span style="flex-grow:1;--dot:var(--blue)"></span><span style="flex-grow:1;--dot:var(--stone)"></span></div>
+    </div>
+
+    <div><span class="label">.field-label · .search + .input · .select</span>
+      <div class="demo-fields" style="margin-top:14px">
+        <div><label class="field-label" for="demo-search">Search</label><div class="search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="demo-search" class="input" type="search" placeholder="Search by ID or words"></div></div>
+        <div><label class="field-label" for="demo-select">Show</label><select id="demo-select" class="select"><option>All repositories</option><option>With a decision log</option></select></div>
+      </div>
+    </div>
+
+    <div><span class="label">.callout · .lilac-soft · .mint · .danger — text in --danger / --ok / --warn</span>
+      <div class="narrow" style="margin-top:14px;display:flex;flex-direction:column;gap:14px">
+        <div class="callout">Replaces <a href="#apps"><span class="mono">D-002</span> Store the ledger in DynamoDB</a>.</div>
+        <div class="callout lilac-soft"><b>Superseded.</b> Replaced by <a href="#apps"><span class="mono">D-004</span> Use Postgres</a>.</div>
+        <div class="callout mint">Pull request <a href="#apps">#12</a> is open. Merge it to apply the change.</div>
+        <div class="callout danger" role="note">Couldn’t reach the API, so nothing loaded. Start it, then try again.</div>
+        <p><span style="color:var(--ok);font-weight:600">Pass</span> · <span style="color:var(--warn);font-weight:600">Check</span> · <span style="color:var(--danger);font-weight:600">Fail</span></p>
+      </div>
+    </div>
+
+    <div><span class="label">.card.flush + .table</span>
+      <div class="card flush" style="margin-top:14px">
+        <table class="table">
+          <thead><tr><th scope="col">Repository</th><th scope="col" class="num">Decisions</th><th scope="col">Last push</th></tr></thead>
+          <tbody>
+            <tr><td><b>atlas</b></td><td class="num">8</td><td class="muted">6 days ago</td></tr>
+            <tr><td><b>notes</b></td><td class="num">3</td><td class="muted">2 weeks ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div><span class="label">.rows</span>
+        <ul class="rows" style="margin-top:14px"><li><b>States the context</b></li><li><b>Lists rejected options</b></li><li><b>Names the consequences</b></li></ul>
+      </div>
+      <div><span class="label">.card.lilac-soft</span>
+        <div class="card lilac-soft" style="margin-top:14px"><h3>Quiet brand card</h3><p>Ink text on lilac-soft.</p></div>
+      </div>
+    </div>
+
+    <div><span class="label">.empty inside a .card</span>
+      <div class="card" style="margin-top:14px"><div class="empty"><h3>No decisions match these filters</h3><p>Clear the filters to see all 8 decisions again.</p><button class="btn btn-cta" type="button">Clear all filters</button></div></div>
+    </div>
+
+    <div class="grid3">
+      <div><span class="label">.popover</span>
+        <div class="popover demo-popover" style="margin-top:14px"><b>Status</b><p class="small">Position it yourself.</p></div>
+      </div>
+      <div><span class="label">.toast.success</span>
+        <div class="toast success demo-toast" style="margin-top:14px"><span class="toast-icon" aria-hidden="true">✓</span><div class="toast-body"><b>PR #12 opened</b><a href="#apps">Open pull request</a></div><button class="btn btn-ghost" type="button">Dismiss</button></div>
+      </div>
+      <div><span class="label">.skeleton · .spinner</span>
+        <div class="demo-skel" style="margin-top:14px"><div class="skeleton" style="height:16px;width:60%"></div><div class="skeleton" style="height:12px"></div><span class="small"><span class="spinner"></span> Scanning</span></div>
+      </div>
+    </div>
+
+    <div><span class="label">.sheet-panel · .sheet-head · .sheet-body · .sheet-foot (inside dialog.sheet it slides in from the right)</span>
+      <div class="demo-sheet" style="margin-top:14px">
+        <div class="sheet-panel" style="border-left:0">
+          <div class="sheet-head"><h2>Change status</h2><button class="btn btn-ghost" type="button">Close</button></div>
+          <div class="sheet-body"><p><span class="gate-tag">✓ Human gate</span>Opens a pull request. Nothing changes until you merge it.</p></div>
+          <div class="sheet-foot"><button class="btn btn-light" type="button">Cancel</button><button class="btn btn-cta" type="button">Open pull request</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div><span class="label">.prose with Markdown: code · pre · blockquote · table · hr · del · mark</span>
+      <div class="prose narrow" style="margin-top:14px">
+        <h2>Decision</h2>
+        <p>Reads go through <code>ledger_view</code>; a search hit is <mark>highlighted</mark>. <a href="#apps">A link in text</a> is underlined.</p>
+        <ul><li><strong>Postgres 16</strong> is the store.</li><li><del>SQLite</del>: one writer only.</li></ul>
+        <pre><code>select tenant, sum(amount) from ledger group by tenant;</code></pre>
+        <blockquote>Money is stored as integer cents, never floats.</blockquote>
+        <table><thead><tr><th>Option</th><th>Verdict</th></tr></thead><tbody><tr><td>Postgres</td><td>Chosen</td></tr><tr><td>DynamoDB</td><td>Rejected</td></tr></tbody></table>
+        <hr>
+        <p>Text after a rule.</p>
+      </div>
     </div>
   </div>
 </section>

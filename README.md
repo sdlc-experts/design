@@ -10,7 +10,7 @@ One look for every SDLC Experts site and app, kept in one place.
 | Path | What it is |
 |---|---|
 | `v1/tokens.css` | Colors, fonts, outlines, shadows, radii. The only place they are defined |
-| `v1/components.css` | Base styles and shared components (buttons, cards, steps, flow, terminal...) |
+| `v1/components.css` | Base styles and shared components (buttons, cards, steps, flow, terminal...), plus the building blocks for tools and apps (compact density, fields, table, sheet, callouts...) |
 | `v1/fonts/`, `v1/logo-mark.svg` | Self-hosted fonts and the logo mark |
 | `index.html` | Live reference page that renders every token and component |
 | `plugin/` | Claude Code plugin `sdlc-design`: the skill + DESIGN.md every repo's Claude reads |
