@@ -1,0 +1,4 @@
+[
+  { "repo": "sdlc-experts/site", "stack": "static HTML", "url": "https://sdlc-experts.com" },
+  { "repo": "sdlc-experts/decisions", "stack": "Angular", "connected": false }
+]

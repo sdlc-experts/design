@@ -1,0 +1,11 @@
+{
+  "name": "sdlc-experts",
+  "owner": { "name": "SDLC Experts" },
+  "plugins": [
+    {
+      "name": "sdlc-design",
+      "source": "./plugin",
+      "description": "The SDLC Experts design system: rules, tokens and components for every SDLC Experts site and app."
+    }
+  ]
+}

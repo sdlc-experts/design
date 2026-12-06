@@ -1,0 +1,48 @@
+/* SDLC Experts design tokens, v1.
+   The one place colors, fonts and shapes are defined. Every site links this file;
+   never copy these values into a site. Rules for using them: DESIGN.md. */
+
+/* Fonts: self-hosted, SIL Open Font License (see fonts/LICENSE-*). No requests to Google. */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bricolage-grotesque-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}
+
+:root{
+  /* Surfaces and text */
+  --ink:#17151F;          /* text, borders, shadows, dark surfaces */
+  --paper:#F2F3F7;        /* page background */
+  --white:#FFFFFF;        /* cards, light surfaces */
+  --muted:#4A4658;        /* secondary text on light surfaces */
+  --ink-soft:#D7D4E3;     /* body text on --ink surfaces (never pure white) */
+  --ink-dim:#9D98B0;      /* secondary text on --ink surfaces */
+  --ink-line:#3A3647;     /* dividers on --ink surfaces */
+
+  /* Brand colors, each with one job (see DESIGN.md, "Color roles") */
+  --lilac:#C9B8FF;        /* brand surface: header, hero, highlighted card */
+  --lilac-soft:#E6DEFF;   /* quiet brand surface: add-ons, secondary panels */
+  --blue:#3355FF;         /* one statement section per page; focus ring */
+  --mint:#9EF0C8;         /* human approval, success, "done" */
+  --tangerine:#FF6B3D;    /* the action: primary CTA and the booking section only */
+  --on-blue:#FFFFFF;
+  --on-blue-muted:#FFFFFF;
+
+  /* Type */
+  --display:'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  --body:'Instrument Sans', system-ui, sans-serif;
+  --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Shape */
+  --line:2px solid var(--ink);
+  --pop:6px 6px 0 var(--ink);
+  --pop-sm:4px 4px 0 var(--ink);
+  --radius-card:18px;
+  --radius-pill:999px;
+  --wrap:1180px;
+}
+
+/* Increase-contrast mode: gray goes to full ink, soft text on dark goes to white. */
+@media (prefers-contrast:more){
+  :root{--muted:var(--ink);--ink-soft:#FFFFFF;--ink-dim:#D7D4E3}
+}

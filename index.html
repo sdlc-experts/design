@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDLC Experts design system</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="v1/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="v1/tokens.css">
+<link rel="stylesheet" href="v1/components.css">
+<style>
+/* Reference-page layout only. Everything it shows comes from v1/. */
+.ref-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:24px;font-weight:500}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.swatch{border:var(--line);border-radius:var(--radius-card);overflow:hidden;background:var(--white);box-shadow:var(--pop-sm)}
+.swatch .chip{height:92px;border-bottom:var(--line)}
+.swatch .meta{padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-size:.95rem}
+.swatch code{font-family:var(--mono);font-size:.85rem}
+.swatch .job{color:var(--muted);font-size:.9rem;line-height:1.4}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.type-sample{display:flex;flex-direction:column;gap:18px}
+.label{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.demo-band{border:var(--line);border-radius:var(--radius-card);overflow:hidden}
+.demo-band .block{padding:48px 0}
+.stack{display:flex;flex-direction:column;gap:56px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <span class="logo"><img class="logo-mark" src="v1/logo-mark.svg" width="34" height="34" alt="">SDLC Experts design</span>
+    <nav aria-label="Main">
+      <a class="nav-link" href="#colors">Colors</a>
+      <a class="nav-link" href="#type">Type</a>
+      <a class="nav-link" href="#components">Components</a>
+      <a class="btn btn-cta" href="https://github.com/sdlc-experts/design">Repo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Design system · v1</p>
+    <h1>One look for every SDLC Experts site.</h1>
+    <p class="lead">Every page below is drawn only from <code>v1/tokens.css</code> and <code>v1/components.css</code>. Change a token there and every site, and this page, changes with it. Rules: <a href="https://github.com/sdlc-experts/design/blob/main/plugin/skills/sdlc-design/DESIGN.md">DESIGN.md</a>.</p>
+  </div>
+</section>
+
+<section class="section white" id="colors">
+  <div class="wrap stack">
+    <div class="head"><h2>Colors, one job each</h2><p class="intro">Use the token, never the hex.</p></div>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><code>--ink</code><span class="job">Text, outlines, shadows, gate cards</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--paper)"></div><div class="meta"><code>--paper</code><span class="job">Page background</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--white)"></div><div class="meta"><code>--white</code><span class="job">Cards, light surfaces</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--muted)"></div><div class="meta"><code>--muted</code><span class="job">Secondary text on light surfaces</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--lilac)"></div><div class="meta"><code>--lilac</code><span class="job">Brand surface: header, hero</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--lilac-soft)"></div><div class="meta"><code>--lilac-soft</code><span class="job">Quiet brand surface</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--blue)"></div><div class="meta"><code>--blue</code><span class="job">One statement section; focus ring</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--mint)"></div><div class="meta"><code>--mint</code><span class="job">Human approval, success</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--tangerine)"></div><div class="meta"><code>--tangerine</code><span class="job">The action: primary CTA only</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ink-soft)"></div><div class="meta"><code>--ink-soft</code><span class="job">Body text on ink</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ink-dim)"></div><div class="meta"><code>--ink-dim</code><span class="job">Secondary text on ink</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ink-line)"></div><div class="meta"><code>--ink-line</code><span class="job">Dividers on ink</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="type">
+  <div class="wrap type-sample">
+    <span class="label">h1 · --display 800</span><h1>From idea to pull request.</h1>
+    <span class="label">h2 · --display 800</span><h2>Your developers just approve.</h2>
+    <span class="label">h3 · --display 600</span><h3>Decide once. Never explain it again.</h3>
+    <span class="label">body · --body 400, 18px / 1.6</span><p style="max-width:62ch">Every request follows the same path, agents have the context they need at each step, and the points where a person must decide are built in.</p>
+    <span class="label">.price</span><p class="price">$32,000 <small>fixed price</small></p>
+  </div>
+</section>
+
+<section class="section white" id="components">
+  <div class="wrap stack">
+    <div class="head"><h2>Components</h2></div>
+
+    <div><span class="label">.btn · .btn-cta · .btn-light · .btn-blue · .sticker</span>
+      <div class="row" style="margin-top:14px">
+        <a class="btn btn-cta" href="#components">Book a demo</a>
+        <a class="btn" href="#components">Default</a>
+        <a class="btn btn-light" href="#components">Light</a>
+        <a class="btn btn-blue" href="#components">Blue</a>
+        <span class="sticker">Sticker</span>
+      </div>
+    </div>
+
+    <div><span class="label">.card · .lilac · .mint · .tangerine · .ink · inside .grid3</span>
+      <div class="grid3" style="margin-top:14px">
+        <div class="card"><span class="sticker">Default</span><h3>White card</h3><p>Muted text on white.</p></div>
+        <div class="card lilac"><span class="sticker">Brand</span><h3>Lilac card</h3><p>Ink text on lilac.</p></div>
+        <div class="card mint"><span class="sticker">Approved</span><h3>Mint card</h3><p>Ink text on mint.</p></div>
+        <div class="card tangerine"><h3>Tangerine card</h3><p>Only for the one action.</p></div>
+        <div class="card ink"><h3>Ink card</h3><p>Soft text on ink.</p><a class="btn btn-light" href="#components" style="align-self:flex-start">Focus me</a></div>
+        <div class="card"><p class="price">$0 <small>to start</small></p><ul class="list"><li>List item</li><li>List item</li></ul></div>
+      </div>
+    </div>
+
+    <div><span class="label">.steps · li.gate · .gate-tag</span>
+      <ol class="steps narrow" style="margin-top:14px">
+        <li><strong>Request.</strong> Anyone raises a bug or idea.</li>
+        <li class="gate"><span class="gate-tag">✓ Human gate</span><strong>Approve the spec.</strong> An engineer signs off before any code.</li>
+        <li><strong>Build.</strong> The agent implements and tests on its own branch.</li>
+      </ol>
+    </div>
+
+    <div><span class="label">.flow</span>
+      <ol class="flow" style="margin-top:14px">
+        <li><span class="num">1</span><span class="who">Anyone</span><strong>Request</strong><span class="what">From chat or an alert.</span><span class="sync">Ticket created</span></li>
+        <li class="gate"><span class="num">2</span><span class="who">Engineer</span><strong>Approve</strong><span class="what">Signs off the spec.</span><span class="sync">Ticket moved</span></li>
+        <li><span class="num">3</span><span class="who">Coding agent</span><strong>Build</strong><span class="what">Tests on its own branch.</span><span class="sync">PR opened</span></li>
+      </ol>
+    </div>
+
+    <div><span class="label">.card.ink.term</span>
+      <div class="card ink term" style="margin-top:14px">
+        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="path">~/sdlc-experts</span></div>
+        <div class="term-body">
+          <p class="cmd"><span class="ps">$</span>staff <span class="flag">--project</span> new</p>
+          <ul class="term-out"><li><span class="ok">✓</span><span class="key">lead</span><span class="val">Founder &amp; Head Engineer</span></li><li><span class="ok">✓</span><span class="key">juniors</span><span class="val">0</span></li></ul>
+          <p class="cmd"><span class="ps">$</span><span class="cursor"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div><span class="label">.faq</span>
+      <div class="faq narrow" style="margin-top:14px"><h3>Do we need a new tracker?</h3><p>No. It connects to the tools you already use.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="bands">
+  <div class="wrap stack" style="padding:80px 32px">
+    <div class="head"><h2>Color bands</h2><p class="intro">.block + .block-lilac / -blue / -mint / -tangerine / -paper, with .head and .intro.</p></div>
+    <div class="demo-band"><div class="block block-blue"><div class="wrap"><div class="head" style="margin:0"><h2>Statement section</h2><p class="intro">One blue band per page, at most.</p><a class="btn btn-light" href="#bands" style="align-self:flex-start">Focus me</a></div></div></div></div>
+    <div class="demo-band"><div class="block block-mint"><div class="wrap"><h2>Mint band</h2></div></div></div>
+    <div class="demo-band"><div class="block block-tangerine"><div class="wrap"><h2>Booking band</h2><div class="row" style="margin-top:24px"><a class="btn" href="#bands">Book a demo</a></div></div></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 SDLC Experts</span><a href="https://sdlc-experts.com">sdlc-experts.com</a><a href="https://github.com/sdlc-experts/design">Design repo</a></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# Shared check, called from every SDLC Experts repo:
+#   jobs:
+#     design:
+#       uses: sdlc-experts/design/.github/workflows/design-check.yml@main
+# Fails a pull request that ADDS a hardcoded color or font instead of a design token.
+# Existing lines are not judged. Add "design-ok" in a comment on a line to allow it on purpose.
+name: Design check
+on:
+  workflow_call:
+jobs:
+  tokens:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Look for hardcoded colors and fonts in added lines
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          added=$(git diff --unified=0 "$BASE" "$HEAD" -- '*.css' '*.scss' '*.sass' '*.less' '*.html' '*.ts' \
+                  | grep -E '^\+[^+]' | grep -v 'design-ok' || true)
+          colors=$(printf '%s\n' "$added" | grep -P '(color|background|border|outline|fill|stroke|shadow)[\w-]*\s*:[^;{}]*(#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\()' | grep -v 'url(' || true)
+          fonts=$(printf '%s\n' "$added" | grep -P 'font(-family)?\s*:[^;{}]*(Bricolage|Instrument|Arial|Helvetica|Roboto|Inter|serif|sans-serif|monospace)' | grep -v 'var(--' || true)
+          status=0
+          if [ -n "$colors" ]; then
+            echo "::error::Hardcoded colors added. Use var(--ink), var(--lilac) and so on from https://sdlc-experts.github.io/design/v1/tokens.css"
+            printf '%s\n' "$colors"; status=1
+          fi
+          if [ -n "$fonts" ]; then
+            echo "::error::Hardcoded fonts added. Use var(--display), var(--body) or var(--mono)."
+            printf '%s\n' "$fonts"; status=1
+          fi
+          if [ $status -eq 0 ]; then echo "No hardcoded colors or fonts added."; fi
+          exit $status
