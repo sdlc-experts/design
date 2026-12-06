@@ -1,4 +1,4 @@
-# SDLC Experts design system (v1.1)
+# SDLC Experts design system (v1.2)
 
 One look for every SDLC Experts site and app. The CSS lives in the `sdlc-experts/design` repo and is served at:
 
@@ -78,6 +78,10 @@ Rules:
 
 A marketing page reads at 18px with 56px buttons. A tool that shows a lot at once puts `class="compact"` on `<body>`: 16px text, smaller headings with no forced line breaks, 44px buttons, and links that are not underlined unless they sit in text (`.prose`, `.callout`, `.toast`, `.link`). Everything else (colors, outlines, shadows, fonts) is the same. A header that sits on paper instead of a lilac hero adds `.ruled` to `.site-header`.
 
+## Landing density (marketing landing pages)
+
+The default size is for inner pages: articles, guides, a product page. A landing page that has to make its case in one scroll puts `class="landing"` on `<body>`: bigger and tighter headlines (h1 up to 6.4rem, h2 up to 3.4rem, h3 1.45rem), body line-height 1.55, roomier cards (32px padding, 24px on phones) and a 2.8rem `.price`. Colors, outlines, shadows and fonts stay the same. A tool never uses it; it uses `.compact`.
+
 ## Components (in components.css)
 
 | Class | Use |
@@ -117,6 +121,11 @@ A marketing page reads at 18px with 56px buttons. A tool that shows a lot at onc
 | `.enter-fade`, `.enter-up`, `.leave-fade` | Enter and leave motion |
 | `.prose` with Markdown | `code`, `pre`, `blockquote`, `table`, `hr`, `del` and plain lists are styled inside `.prose` |
 | `mark`, `.mono`, `.muted`, `.small` | Search highlight; code-like text; secondary text; metadata text |
+| `body.landing` | Landing density (see above) |
+| `.sticker.mint` | Mint sticker, for a sticker on an `.ink` card |
+| `.person` (+ `img`, `.person-body`, `.role`, `.links`) | Person card: round outlined photo, name, role, links. Use on a `.card`; it wraps under the photo on narrow screens |
+| `.card.ink .price small` | The price unit on a dark card uses `--ink-soft` (it was ink on ink before v1.2) |
+| `.page-hero.mint` | Mint inner-page hero, for a page about approval, finished work or a product rather than the brand |
 
 ## Accessibility (built in, keep it that way)
 
@@ -135,7 +144,8 @@ A marketing page reads at 18px with 56px buttons. A tool that shows a lot at onc
 2. **No hardcoded colors or fonts.** Use `var(--token)` in all CSS, SCSS and component styles. The design-check workflow fails a pull request that adds a hex color or a font name.
 3. **Use the shared classes** for anything listed above. A site's own CSS holds only its page layout.
 4. **Something missing?** Don't invent it locally. Add it to `sdlc-experts/design` first, in a pull request that updates `v1/tokens.css` or `v1/components.css`, this file, and the reference page (`index.html`). Once merged, every site gets it.
-5. **Breaking changes** (renaming or removing a class or token) go in a new folder, `v2/`, never into `v1/`. Sites move to v2 on purpose, one pull request each.
-6. **Tools and apps** put `class="compact"` on `<body>` and build from the app components above (`.table`, `.rows`, `.sheet`, `.callout`, fields). They don't restyle bare `nav`, `footer`, `h1` or `h2`; where one of those gets in the way, use a `<div>` or a class.
-7. **Angular specifics:** component styles use `var(--…)` (CSS variables pass through view encapsulation). Global classes such as `.btn` and `.card` are used directly in templates; a wrapper component like `<app-button>` only applies them. Nothing can do SCSS math on tokens, so if a shade is needed, add it as a token. If Angular Material is used, map its theme variables to ours (for example `--mat-sys-primary: var(--blue)`).
-8. **Who uses this:** `consumers.json` in the design repo lists every repo. A new site adds itself there.
+5. **A marketing landing page** puts `class="landing"` on `<body>` instead of making its own heading and card sizes.
+6. **Breaking changes** (renaming or removing a class or token) go in a new folder, `v2/`, never into `v1/`. Sites move to v2 on purpose, one pull request each.
+7. **Tools and apps** put `class="compact"` on `<body>` and build from the app components above (`.table`, `.rows`, `.sheet`, `.callout`, fields). They don't restyle bare `nav`, `footer`, `h1` or `h2`; where one of those gets in the way, use a `<div>` or a class.
+8. **Angular specifics:** component styles use `var(--…)` (CSS variables pass through view encapsulation). Global classes such as `.btn` and `.card` are used directly in templates; a wrapper component like `<app-button>` only applies them. Nothing can do SCSS math on tokens, so if a shade is needed, add it as a token. If Angular Material is used, map its theme variables to ours (for example `--mat-sys-primary: var(--blue)`).
+9. **Who uses this:** `consumers.json` in the design repo lists every repo. A new site adds itself there.

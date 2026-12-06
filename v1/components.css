@@ -349,3 +349,35 @@ button.btn{cursor:pointer}
   .btn-ai::before,.btn-ai::after{display:none}
   .status-dot,.seg-bar > *{forced-color-adjust:none}
 }
+
+/* ====================================================================================
+   Additions, v1.2: from sdlc-experts.com. Nothing above this line changed.
+   ==================================================================================== */
+
+/* ---------- Landing density: <body class="landing"> for marketing landing pages ----------
+   Bigger, tighter headlines and roomier cards. The counterpart of .compact.
+   :where() keeps each rule at the specificity of the rule it scales, so variants such as
+   .card.term or .card.flush, and a page's own section rules, still win. */
+body.landing{line-height:1.55}
+:where(.landing) h1{font-size:clamp(2.9rem,7.4vw,6.4rem);line-height:.95;letter-spacing:-.035em;max-width:13ch}
+:where(.landing) h2{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.02;max-width:20ch}
+:where(.landing) h3{font-size:1.45rem;line-height:1.15}
+:where(.landing) .card{padding:32px;gap:14px}
+:where(.landing) .price{font-size:2.8rem}
+@media (max-width:640px){:where(.landing) .card{padding:24px}}
+
+/* ---------- Sticker fill for dark cards ---------- */
+.sticker.mint{background:var(--mint)}
+
+/* ---------- Person: a card with a round outlined photo, name, role and links ---------- */
+.person{display:flex;flex-direction:row;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.person img{width:120px;height:120px;border:var(--line);border-radius:50%;object-fit:cover;flex:0 0 120px;background:var(--lilac-soft)}
+.person-body{flex:1 1 220px;display:flex;flex-direction:column;gap:10px}
+.person .role{font-weight:600;color:var(--ink)}
+.person .links{display:flex;flex-wrap:wrap;gap:6px 20px}
+
+/* ---------- Mint hero: an inner page about approval, done work or a product, not the brand ---------- */
+.page-hero.mint{background:var(--mint)}
+
+/* ---------- Fix: the price unit on a dark card was ink on ink (invisible) ---------- */
+.card.ink .price small{color:var(--ink-soft)}
