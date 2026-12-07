@@ -381,3 +381,22 @@ body.landing{line-height:1.55}
 
 /* ---------- Fix: the price unit on a dark card was ink on ink (invisible) ---------- */
 .card.ink .price small{color:var(--ink-soft)}
+
+/* ====================================================================================
+   Additions, v1.3: from sdlc-experts/decisions. Nothing above this line changed.
+   ==================================================================================== */
+
+/* ---------- AI card: a card whose content AI wrote ----------
+   The card stays a flat white card with its ink outline and pop. Behind it glows the
+   .btn-ai halo, slower and softer: the second and last place a gradient and a blur are allowed.
+   Add .busy to a placeholder card while AI works. Not for .card.flush (its overflow clips the halo). */
+.card.card-ai{position:relative;isolation:isolate;border-color:transparent;background:transparent;box-shadow:none}
+.card-ai::before,.card-ai::after{content:"";position:absolute;border-radius:inherit;z-index:-1;pointer-events:none}
+.card-ai::before{inset:-10px;background:conic-gradient(from var(--ai-angle),var(--lilac),var(--mint),color-mix(in srgb,var(--blue) 42%,var(--white)),color-mix(in srgb,var(--tangerine) 50%,var(--white)),var(--lilac));filter:blur(18px);opacity:1;animation:ai-turn 16s linear infinite;transition:opacity var(--t-2) ease}
+.card-ai::after{inset:-2px;border:var(--line);background:var(--white);box-shadow:var(--pop)}
+.card-ai.busy::before{animation-duration:2.4s}
+@media (prefers-reduced-motion:reduce){.card-ai::before{animation:none}}
+@media (forced-colors:active){
+  .card.card-ai{border-color:CanvasText}
+  .card-ai::before,.card-ai::after{display:none}
+}
