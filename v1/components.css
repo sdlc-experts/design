@@ -400,3 +400,12 @@ body.landing{line-height:1.55}
   .card.card-ai{border-color:CanvasText}
   .card-ai::before,.card-ai::after{display:none}
 }
+
+/* ====================================================================================
+   Additions, v1.4. Nothing above this line changed.
+   ==================================================================================== */
+
+/* ---------- AI skeleton: loading lines inside a .card-ai glow in the halo's colors ---------- */
+.card-ai .skeleton{background:var(--lilac-soft);box-shadow:0 0 12px color-mix(in srgb,var(--lilac) 80%,transparent)}
+.card-ai .skeleton::after{background:linear-gradient(90deg,transparent,var(--lilac),var(--mint),color-mix(in srgb,var(--blue) 42%,var(--white)),transparent);opacity:1}
+@media (forced-colors:active){.card-ai .skeleton{box-shadow:none}}

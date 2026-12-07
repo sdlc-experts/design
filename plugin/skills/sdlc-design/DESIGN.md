@@ -103,7 +103,7 @@ The default size is for inner pages: articles, guides, a product page. A landing
 | `body.compact`, `.site-header.ruled` | Tool density (see above); ink rule under a header that sits on paper |
 | `.btn-sm`, `.btn-ghost`, `.btn:disabled` | 44px button outside `.compact`; quiet button with no outline until hover; disabled state. An icon (`<svg>`) inside a `.btn` is spaced automatically |
 | `.btn-ai` (+ `.busy`) | The AI action: lilac pill over a soft turning halo. Only for work done by AI |
-| `.card.card-ai` (+ `.busy`) | A card whose content AI wrote: a flat white card over the same halo, slower and softer. `.busy` on its loading placeholder. Not with `.flush` |
+| `.card.card-ai` (+ `.busy`) | A card whose content AI wrote: a flat white card over the same halo, slower and softer. `.busy` on its loading placeholder; `.skeleton` lines inside it glow and shimmer in the halo's colors. Not with `.flush` |
 | `.link` | A `<button>` or `<a>` that reads as an underlined text link |
 | `.sticker.sun`, `.badge`, `.kbd` | Attention label; small ink count; keyboard key hint |
 | `.chip` (+ `.x`) | Removable filter chip (a `<button>`) |
