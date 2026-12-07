@@ -103,6 +103,7 @@ The default size is for inner pages: articles, guides, a product page. A landing
 | `body.compact`, `.site-header.ruled` | Tool density (see above); ink rule under a header that sits on paper |
 | `.btn-sm`, `.btn-ghost`, `.btn:disabled` | 44px button outside `.compact`; quiet button with no outline until hover; disabled state. An icon (`<svg>`) inside a `.btn` is spaced automatically |
 | `.btn-ai` (+ `.busy`) | The AI action: lilac pill over a soft turning halo. Only for work done by AI |
+| `.card.card-ai` (+ `.busy`) | A card whose content AI wrote: a flat white card over the same halo, slower and softer. `.busy` on its loading placeholder. Not with `.flush` |
 | `.link` | A `<button>` or `<a>` that reads as an underlined text link |
 | `.sticker.sun`, `.badge`, `.kbd` | Attention label; small ink count; keyboard key hint |
 | `.chip` (+ `.x`) | Removable filter chip (a `<button>`) |
@@ -132,10 +133,10 @@ The default size is for inner pages: articles, guides, a product page. A landing
 - Focus ring: 3px `--blue`; white on blue/ink surfaces, ink on tangerine. Never remove outlines.
 - `prefers-contrast: more`: tokens switch gray to ink and soft text to white automatically.
 - `prefers-reduced-motion`: no smooth scroll, no transitions.
-- `forced-colors`: labels keep visible borders. Status dots and bar segments keep their fill; `.btn-ai` drops its halo and becomes a plain button.
-- `prefers-reduced-motion` also stops the spinner, the skeleton shimmer and the AI halo, and makes enter, leave and sheet motion instant.
+- `forced-colors`: labels keep visible borders. Status dots and bar segments keep their fill; `.btn-ai` drops its halo and becomes a plain button; `.card-ai` becomes a plain outlined card.
+- `prefers-reduced-motion` also stops the spinner, the skeleton shimmer and the AI halos, and makes enter, leave and sheet motion instant.
 - `prefers-contrast: more` turns `--hairline` into full ink.
-- **No gradients and no blur, with one exception:** the halo behind `.btn-ai`. It marks an action carried out by AI and nothing else. The button itself is still a flat pill with an ink outline.
+- **No gradients and no blur, with one exception:** the halo behind `.btn-ai` and `.card-ai`. It marks an action carried out by AI, or content AI wrote, and nothing else. The button and the card themselves stay flat, with an ink outline.
 - Disabled buttons are 50% opaque and keep their label; say why something is disabled near it when that isn't obvious.
 
 ## Rules for every repo (and for Claude working in it)
