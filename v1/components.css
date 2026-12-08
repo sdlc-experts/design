@@ -409,3 +409,23 @@ body.landing{line-height:1.55}
 .card-ai .skeleton{background:var(--lilac-soft);box-shadow:0 0 12px color-mix(in srgb,var(--lilac) 80%,transparent)}
 .card-ai .skeleton::after{background:linear-gradient(90deg,transparent,var(--lilac),var(--mint),color-mix(in srgb,var(--blue) 42%,var(--white)),transparent);opacity:1}
 @media (forced-colors:active){.card-ai .skeleton{box-shadow:none}}
+
+/* ====================================================================================
+   Additions, v1.5. Nothing above this line changed.
+   ==================================================================================== */
+
+/* ---------- Banded card: a card that says its state in a band across the top ----------
+   The body stays white; only the band carries the colour, so a grid of cards stays calm and the colour
+   reads at a glance. .card-band.lilac is the brand band (the same lilac and ink rule as the site header);
+   a plain band takes the card's own surface with a hairline. Put stickers and short labels in the band. */
+.card.banded{padding:0;gap:0;overflow:hidden}
+.card-band{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 20px;border-bottom:1px solid var(--hairline)}
+.card-band.lilac{background:var(--lilac);border-bottom:var(--line)}
+.card-body{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px}
+
+/* ---------- Quiet card: something that is there but has nothing to show or do yet ----------
+   Empty, not set up, or out of reach. It sits back on the page: paper fill, a dashed ink outline
+   (an empty slot), no pop. Never for content people came to see. */
+.card.quiet{background:var(--paper);border-style:dashed;box-shadow:none}
+.card.quiet p,.card.quiet li{color:var(--muted)}
+@media (forced-colors:active){.card.quiet{border-style:dashed}.card-band.lilac{border-bottom:2px solid CanvasText}}
