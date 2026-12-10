@@ -2,7 +2,7 @@
 
 One look for every SDLC Experts site and app, kept in one place.
 
-- **Live reference:** https://sdlc-experts.github.io/design/
+- **Live reference:** https://sdlc-experts.com/design/
 - **Rules (for people and for Claude):** [`plugin/skills/sdlc-design/DESIGN.md`](plugin/skills/sdlc-design/DESIGN.md)
 
 ## What's here
@@ -17,14 +17,15 @@ One look for every SDLC Experts site and app, kept in one place.
 | `.claude-plugin/marketplace.json` | Makes this repo a plugin marketplace called `sdlc-experts` |
 | `.github/workflows/design-check.yml` | Shared pull-request check: no hardcoded colors or fonts |
 | `consumers.json` | Every repo that uses this design system |
+| `infra/` | Hosting on AWS: S3 + CloudFront (stack `sdlc-design`), served at sdlc-experts.com/design/ through the site's distribution. Every push to `main` publishes (`.github/workflows/deploy.yml`) |
 
 ## Connect a repo
 
 1. **CSS**, in every page's `<head>` (Angular: `src/index.html`):
    ```html
-   <link rel="preconnect" href="https://sdlc-experts.github.io" crossorigin>
-   <link rel="stylesheet" href="https://sdlc-experts.github.io/design/v1/tokens.css">
-   <link rel="stylesheet" href="https://sdlc-experts.github.io/design/v1/components.css">
+   <link rel="preconnect" href="https://sdlc-experts.com" crossorigin>
+   <link rel="stylesheet" href="https://sdlc-experts.com/design/v1/tokens.css">
+   <link rel="stylesheet" href="https://sdlc-experts.com/design/v1/components.css">
    ```
 2. **Claude**, in `.claude/settings.json`:
    ```json
