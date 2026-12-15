@@ -3,11 +3,11 @@
 One look for every SDLC Experts site and app. The CSS lives in the `sdlc-experts/design` repo and is served at:
 
 ```
-https://sdlc-experts.github.io/design/v1/tokens.css
-https://sdlc-experts.github.io/design/v1/components.css
+https://sdlc-experts.com/design/v1/tokens.css
+https://sdlc-experts.com/design/v1/components.css
 ```
 
-Live reference page with every token and component: https://sdlc-experts.github.io/design/
+Live reference page with every token and component: https://sdlc-experts.com/design/
 
 ## The look in one paragraph
 
@@ -143,7 +143,7 @@ The default size is for inner pages: articles, guides, a product page. A landing
 
 ## Rules for every repo (and for Claude working in it)
 
-1. **Link the two files, never copy them.** Static sites put both `<link>` tags in each page's `<head>`; Angular puts them in `src/index.html`. Add `<link rel="preconnect" href="https://sdlc-experts.github.io" crossorigin>` before them.
+1. **Link the two files, never copy them.** Static sites put both `<link>` tags in each page's `<head>`; Angular puts them in `src/index.html`. Add `<link rel="preconnect" href="https://sdlc-experts.com" crossorigin>` before them (sites on sdlc-experts.com itself can leave it out).
 2. **No hardcoded colors or fonts.** Use `var(--token)` in all CSS, SCSS and component styles. The design-check workflow fails a pull request that adds a hex color or a font name.
 3. **Use the shared classes** for anything listed above. A site's own CSS holds only its page layout.
 4. **Something missing?** Don't invent it locally. Add it to `sdlc-experts/design` first, in a pull request that updates `v1/tokens.css` or `v1/components.css`, this file, and the reference page (`index.html`). Once merged, every site gets it.
