@@ -113,7 +113,7 @@ The default size is for inner pages: articles, guides, a product page. A landing
 | `.card.lilac-soft`, `.card.flush` | Quiet brand card; card with no padding for a table or list that runs to its edges |
 | `.card.quiet` | Something that is there but has nothing to show or do yet (empty, not set up, out of reach): paper fill, dashed outline, no pop. Never for content people came to see |
 | `.card.banded` + `.card-band` (+ `.lilac`) + `.card-body` | A card that says its state in a band across the top: the lilac band (as in the site header) marks the highlighted kind; a plain band takes the card surface. The body stays white. Stickers go in the band |
-| `.callout` + `.lilac-soft` / `.mint` / `.danger` | Inline note. Mint = waiting on or approved by a person; danger = an error, with `role="alert"` |
+| `.callout` + `.lilac-soft` / `.mint` / `.sun` / `.danger` | Inline note. Mint = waiting on or approved by a person; sun = a warning; danger = an error, with `role="alert"` |
 | `.popover` | Small floating panel: menus, filters, tooltips. Position it yourself |
 | `.toasts`, `.toast` (+ `.success` / `.error`), `.toast-icon`, `.toast-body` | Toast stack, bottom right, inside an `aria-live` region |
 | `.table` (+ `.num`) | Data table: lilac-soft header row, hairline rows, hover wash |
@@ -123,6 +123,7 @@ The default size is for inner pages: articles, guides, a product page. A landing
 | `.skeleton`, `.spinner` | Loading placeholder (set its size); small spinner that takes the text color |
 | `.enter-fade`, `.enter-up`, `.leave-fade` | Enter and leave motion |
 | `.prose` with Markdown | `code`, `pre`, `blockquote`, `table`, `hr`, `del` and plain lists are styled inside `.prose` |
+| `.prose` extras | highlight.js classes inside `pre` (code colours from tokens); `.task` (+ `.done`) for a task-list box; `.anchor`, a heading's own `#` link shown on hover or focus; `details` / `summary`; `.callout .alert-title` for GitHub alerts; `.footnotes`; `.diagram` (a framed Mermaid SVG) and `.math.display` |
 | `mark`, `.mono`, `.muted`, `.small` | Search highlight; code-like text; secondary text; metadata text |
 | `body.landing` | Landing density (see above) |
 | `.sticker.mint` | Mint sticker, for a sticker on an `.ink` card |
