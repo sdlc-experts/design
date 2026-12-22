@@ -285,6 +285,19 @@
         <p>Text after a rule.</p>
       </div>
     </div>
+
+    <div><span class="label">.prose extras (v1.6): code colours · .task · .anchor · details · alert callouts · .footnotes · .diagram</span>
+      <div class="prose narrow" style="margin-top:14px">
+        <h3>Rollout <a class="anchor" href="#apps" aria-label="Link to this section">#</a></h3>
+        <pre><code class="hljs"><span class="hljs-keyword">const</span> total = <span class="hljs-title function_">sum</span>(rows, <span class="hljs-string">'amount'</span>) * <span class="hljs-number">100</span>; <span class="hljs-comment">// cents</span></code></pre>
+        <ul><li><span class="task done" aria-hidden="true">☑</span><span class="sr-only">Done:</span> Migrate the ledger</li><li><span class="task" aria-hidden="true">☐</span><span class="sr-only">To do:</span> Remove the old table</li></ul>
+        <details><summary>Why not DynamoDB?</summary><p>Reports need joins across tenants.</p></details>
+        <div class="callout lilac-soft alert" role="note"><p class="alert-title">Note</p><p>Reads stay on the old table until Friday.</p></div>
+        <div class="callout sun alert" role="note"><p class="alert-title">Warning</p><p>Writes pause for five minutes during the switch.</p></div>
+        <figure class="diagram" role="img" aria-label="Diagram"><svg viewBox="0 0 260 60" width="260" height="60"><rect x="2" y="12" width="90" height="36" rx="8" fill="var(--lilac-soft)" stroke="var(--ink)" stroke-width="2"/><text x="47" y="35" text-anchor="middle" font-size="13" fill="var(--ink)">App</text><path d="M92 30h70" stroke="var(--ink)" stroke-width="2"/><rect x="166" y="12" width="90" height="36" rx="8" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/><text x="211" y="35" text-anchor="middle" font-size="13" fill="var(--ink)">Postgres</text></svg></figure>
+        <section class="footnotes"><ol><li><p>Measured on the March load test.</p></li></ol></section>
+      </div>
+    </div>
   </div>
 </section>
 
